@@ -53,6 +53,7 @@ export default function RegisterPage() {
       <div className="flex items-center justify-center px-6 py-12">
         <form
           onSubmit={submit}
+          autoComplete="off"
           className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg"
         >
           <h2 className="text-2xl font-bold text-[#0f2942]">Create account</h2>
@@ -78,7 +79,7 @@ export default function RegisterPage() {
                 <input
                   type="text"
                   required
-                  placeholder="Riya Verma"
+                  autoComplete="off"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20"
@@ -95,7 +96,7 @@ export default function RegisterPage() {
                 <input
                   type="email"
                   required
-                  placeholder="riya@example.com"
+                  autoComplete="off"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20"
@@ -112,9 +113,9 @@ export default function RegisterPage() {
                 <input
                   type="tel"
                   required
+                  autoComplete="off"
                   pattern="\d{10}"
                   title="Enter a 10-digit phone number"
-                  placeholder="9876543210"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20"
@@ -131,8 +132,8 @@ export default function RegisterPage() {
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
+                  autoComplete="new-password"
                   minLength={6}
-                  placeholder="Minimum 6 characters"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20"

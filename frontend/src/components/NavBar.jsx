@@ -33,14 +33,18 @@ export default function NavBar() {
 
         {token ? (
           <nav className="flex items-center gap-1 sm:gap-2">
-            <Link className={linkClass('/book')} to="/book">
-              <CalendarPlus className="h-4 w-4" />
-              <span className="hidden sm:inline">Book Visit</span>
-            </Link>
-            <Link className={linkClass('/my-appointments')} to="/my-appointments">
-              <ClipboardList className="h-4 w-4" />
-              <span className="hidden sm:inline">My Appointments</span>
-            </Link>
+            {role === 'patient' && (
+              <>
+                <Link className={linkClass('/book')} to="/book">
+                  <CalendarPlus className="h-4 w-4" />
+                  <span className="hidden sm:inline">Book Visit</span>
+                </Link>
+                <Link className={linkClass('/my-appointments')} to="/my-appointments">
+                  <ClipboardList className="h-4 w-4" />
+                  <span className="hidden sm:inline">My Appointments</span>
+                </Link>
+              </>
+            )}
             {role === 'doctor' && (
               <Link className={linkClass('/doctor')} to="/doctor">
                 <Stethoscope className="h-4 w-4" />

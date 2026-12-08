@@ -9,8 +9,8 @@ export default function Sidebar() {
   if (!token) return null;
 
   const items = [
-    { to: '/book', label: 'Book Appointment', icon: CalendarPlus, show: true },
-    { to: '/my-appointments', label: 'My Appointments', icon: ClipboardList, show: true },
+    { to: '/book', label: 'Book Appointment', icon: CalendarPlus, show: role === 'patient' },
+    { to: '/my-appointments', label: 'My Appointments', icon: ClipboardList, show: role === 'patient' },
     { to: '/doctor', label: 'Doctor Panel', icon: Stethoscope, show: role === 'doctor' },
     { to: '/admin', label: 'Admin Dashboard', icon: ShieldCheck, show: role === 'admin' },
   ].filter((i) => i.show);

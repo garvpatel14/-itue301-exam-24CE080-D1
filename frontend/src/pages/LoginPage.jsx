@@ -56,6 +56,7 @@ export default function LoginPage() {
       <div className="flex items-center justify-center px-6 py-12">
         <form
           onSubmit={submit}
+          autoComplete="off"
           className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg"
         >
           <h2 className="text-2xl font-bold text-[#0f2942]">Welcome back</h2>
@@ -75,7 +76,7 @@ export default function LoginPage() {
                 <input
                   type="email"
                   required
-                  placeholder="you@example.com"
+                  autoComplete="off"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20"
@@ -92,7 +93,7 @@ export default function LoginPage() {
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
-                  placeholder="••••••••"
+                  autoComplete="new-password"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20"
