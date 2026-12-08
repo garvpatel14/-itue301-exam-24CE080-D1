@@ -21,7 +21,7 @@ The API reaches Richardson Maturity Model Level 2: it exposes resource-oriented 
 | Build | Main JS bundle |
 | --- | --- |
 | Before lazy loading | Record after baseline build |
-| With lazy-loaded DoctorPanel | `194.32 kB` (gzip `63.71 kB`); separate `DoctorPanel` chunk `0.50 kB` (gzip `0.31 kB`) |
+| With lazy-loaded DoctorPanel | `225.76 kB` (gzip `71.28 kB`); separate `DoctorPanel` chunk `5.45 kB` (gzip `1.92 kB`) |
 
 ## Cache timing evidence
 

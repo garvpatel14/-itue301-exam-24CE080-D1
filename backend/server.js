@@ -56,6 +56,19 @@ app.post('/api/v1/appointments', authGuard, authorize('patient'), validateAppoin
 app.get('/api/v1/appointments/my', authGuard, authorize('patient'), async (req,res,next) => {
   try { const appointments = await Appointment.find({patientId:req.user.id}).sort({date:-1}).populate('doctorId','name specialization'); res.json({success:true,appointments}); } catch(error) { next(error); }
 });
+app.get('/api/v1/appointments', authGuard, authorize('doctor'), async (req,res,next) => {
+  try { const appointments = await Appointment.find().sort({date:-1,timeSlot:1}).populate('patientId','name phone').populate('doctorId','name specialization'); res.json({success:true,appointments}); } catch(error) { next(error); }
+});
+app.get('/api/v1/admin/overview', authGuard, authorize('admin'), async (req,res,next) => {
+  try {
+    const [totalPatients, doctors, appointments] = await Promise.all([
+      User.countDocuments({ role: 'patient' }),
+      Doctor.find().sort('name').lean(),
+      Appointment.find().sort({ date: -1, timeSlot: 1 }).populate('patientId', 'name phone').populate('doctorId', 'name specialization').lean()
+    ]);
+    res.json({ success: true, stats: { totalPatients, totalDoctors: doctors.length, totalAppointments: appointments.length }, doctors, appointments });
+  } catch (error) { next(error); }
+});
 app.patch('/api/v1/appointments/:id/cancel', authGuard, async (req,res,next) => {
   try { const appointment = await Appointment.findById(req.params.id); if (!appointment) return res.status(404).json({success:false,message:'Appointment not found.'});
     if (appointment.patientId.toString() !== req.user.id) return res.status(403).json({success:false,message:'You can only cancel your own appointment.'});
