@@ -21,7 +21,7 @@ The API reaches Richardson Maturity Model Level 2: it exposes resource-oriented 
 | Build | Main JS bundle |
 | --- | --- |
 | Before lazy loading | Record after baseline build |
-| With lazy-loaded DoctorPanel | Run `npm run build`; Vite emits a separate DoctorPanel chunk |
+| With lazy-loaded DoctorPanel | `192.27 kB` (gzip `63.23 kB`); separate `DoctorPanel` chunk `0.50 kB` (gzip `0.28 kB`) |
 
 ## Cache timing evidence
 
