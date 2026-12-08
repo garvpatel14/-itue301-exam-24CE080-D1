@@ -1,0 +1,2 @@
+require('dotenv').config(); const mongoose=require('mongoose'); const Doctor=require('./models/Doctor');
+mongoose.connect(process.env.MONGO_URI).then(async()=>{ await Doctor.deleteMany({}); await Doctor.insertMany([{name:'Dr. Ananya Shah',specialization:'Cardiologist',consultationFee:700,isAvailable:true},{name:'Dr. Rohan Patel',specialization:'Dermatologist',consultationFee:500,isAvailable:true},{name:'Dr. Meera Joshi',specialization:'Pediatrician',consultationFee:600,isAvailable:false}]); console.log('3 doctors seeded'); mongoose.disconnect(); });

@@ -1,0 +1,1 @@
+export default function DoctorPanel(){return <section className="content"><p className="eyebrow">CLINIC TOOLS</p><h1>Doctor panel</h1><div className="doctor-placeholder"><span>✚</span><h2>Patient status updates</h2><p>Appointment queue controls will appear here. Doctors can progress a patient from booked through completed.</p></div></section>}
